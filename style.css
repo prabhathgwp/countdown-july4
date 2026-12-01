@@ -1,0 +1,365 @@
+/* =========================================================
+   INDEPENDENCE DAY (UNITED STATES — JULY 4) THEME VARIABLES
+   ========================================================= */
+:root {
+  --bg-navy: #061026;
+  --navy-mid: #0e224d;
+  --old-glory-red: #cc1c34;
+  --crimson-glow: #ff3852;
+  --star-white: #ffffff;
+  --silver-blue: #c8d8f0;
+  --muted: rgba(200, 216, 240, 0.78);
+
+  --card-bg: linear-gradient(165deg, rgba(16, 38, 86, 0.82), rgba(7, 17, 42, 0.92));
+  --card-border: rgba(255, 255, 255, 0.34);
+
+  --font-display: "Bebas Neue", Impact, sans-serif;
+  --font-serif: "Libre Baskerville", Georgia, serif;
+  --font-ui: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  background: radial-gradient(circle at 50% 18%, #16336e 0%, var(--navy-mid) 46%, var(--bg-navy) 100%);
+  color: var(--star-white);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+body {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  cursor: pointer;
+}
+
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Controls */
+.controls {
+  position: fixed;
+  top: clamp(14px, 2.5vw, 24px);
+  right: clamp(14px, 2.5vw, 24px);
+  z-index: 25;
+  display: flex;
+  gap: 8px;
+}
+
+.ctrl-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--card-border);
+  background: rgba(8, 20, 48, 0.78);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.ctrl-btn svg { width: 18px; height: 18px; }
+.ctrl-btn:hover, .ctrl-btn:focus-visible {
+  transform: translateY(-2px);
+  background: var(--old-glory-red);
+  border-color: #fff;
+  outline: none;
+}
+.ctrl-btn[aria-pressed="true"] { background: var(--old-glory-red); border-color: #fff; }
+
+#sound-btn .icon-on { display: none; }
+#sound-btn[aria-pressed="true"] .icon-on { display: block; }
+#sound-btn[aria-pressed="true"] .icon-off { display: none; }
+#fullscreen-btn .icon-compress { display: none; }
+body.is-fullscreen #fullscreen-btn .icon-compress { display: block; }
+body.is-fullscreen #fullscreen-btn .icon-expand { display: none; }
+
+.toast {
+  position: fixed;
+  top: 70px;
+  right: clamp(14px, 2.5vw, 24px);
+  z-index: 30;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(10, 24, 56, 0.96);
+  border: 1px solid var(--old-glory-red);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Stage */
+.stage {
+  position: relative;
+  z-index: 10;
+  width: min(940px, 92vw);
+  padding: clamp(24px, 4vh, 48px) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(14px, 2.6vh, 26px);
+}
+
+.flag-container {
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55));
+}
+
+#flag-canvas {
+  display: block;
+  width: clamp(148px, 22vw, 220px);
+  height: auto;
+}
+
+.eyebrow {
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--silver-blue);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 10vw, 6.8rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 0.96;
+  color: #ffffff;
+  text-shadow: 0 6px 26px rgba(204, 28, 52, 0.55);
+}
+
+.milestone-badge {
+  margin-top: 6px;
+  padding: 6px 20px;
+  border-radius: 4px;
+  background: var(--old-glory-red);
+  border: 1px solid #fff;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.16em;
+}
+
+/* Americana Star-Spangled Cards */
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2.2vw, 22px);
+  width: 100%;
+}
+
+.usa-card {
+  position: relative;
+  padding: clamp(22px, 3.4vw, 34px) 10px clamp(16px, 2.4vw, 22px);
+  border-radius: 14px;
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  border-top: 5px solid var(--old-glory-red);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 44px rgba(3, 8, 22, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
+}
+
+.usa-card:hover {
+  transform: translateY(-5px);
+  border-color: #fff;
+  box-shadow: 0 24px 50px rgba(3, 8, 22, 0.72), 0 0 32px rgba(204, 28, 52, 0.35);
+}
+
+body.final-ten .usa-card[data-unit="seconds"] {
+  transform: scale(1.09);
+  border-color: #fff;
+  box-shadow: 0 0 50px rgba(255, 56, 82, 0.72);
+}
+
+.digits {
+  display: inline-flex;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7.6vw, 5.8rem);
+  line-height: 0.98;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.digit-slot {
+  position: relative;
+  display: inline-block;
+  width: 0.56em;
+  height: 1.06em;
+  overflow: hidden;
+}
+
+.digit-char {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.digit-char.enter { transform: translateY(75%); opacity: 0; }
+.digit-char.active {
+  transform: translateY(0%);
+  opacity: 1;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+}
+.digit-char.exit {
+  transform: translateY(-75%);
+  opacity: 0;
+  transition: transform 0.28s ease, opacity 0.22s ease;
+}
+
+.unit-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--silver-blue);
+}
+
+.final-pulse {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: clamp(11rem, 34vw, 28rem);
+  color: rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+}
+.final-pulse.pop { animation: boomPop 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes boomPop {
+  0% { opacity: 0; transform: scale(0.65); }
+  25% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 0; transform: scale(1.26); }
+}
+
+/* Progress */
+.progress-wrap {
+  width: min(580px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+#progress-percent { color: #fff; font-weight: 600; }
+
+.progress-track {
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--old-glory-red), #ffffff 52%, #3b82f6);
+  transition: width 0.8s ease;
+}
+
+.fact-line {
+  max-width: 58ch;
+  min-height: 2.8em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.65vw, 1.12rem);
+  line-height: 1.55;
+  color: rgba(235, 243, 255, 0.92);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.fact-line.fading { opacity: 0; transform: translateY(5px); }
+
+/* Celebration */
+.celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(6, 16, 38, 0.86);
+  backdrop-filter: blur(8px);
+}
+.celebration[hidden] { display: none; }
+
+.celebration-card {
+  max-width: 680px;
+  padding: clamp(32px, 6vw, 56px) clamp(24px, 5vw, 48px);
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(16, 38, 86, 0.94), rgba(8, 18, 44, 0.96));
+  border: 2px solid #fff;
+  border-top: 6px solid var(--old-glory-red);
+  box-shadow: 0 0 75px rgba(204, 28, 52, 0.42);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.celebration-stars { font-size: 1.6rem; letter-spacing: 0.4em; color: var(--crimson-glow); }
+
+.celebration-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9vw, 5.6rem);
+  letter-spacing: 0.06em;
+  color: #fff;
+}
+
+.celebration-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1rem, 1.8vw, 1.18rem);
+  color: var(--silver-blue);
+  max-width: 40ch;
+}
+
+.celebration-hint {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--crimson-glow);
+}
+
+@media (max-width: 680px) {
+  .countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 380px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .final-pulse.pop { animation: none !important; }
+  .digit-char.active, .digit-char.exit, .fact-line, .progress-fill { transition: none !important; }
+}
